@@ -54,3 +54,6 @@ nandsim_configure(nandsim_tests)
 foreach(suite flash ftl gc wear recovery fuzz workload)
   add_test(NAME ${suite} COMMAND nandsim_tests --filter ${suite}.)
 endforeach()
+
+# Benchmark module (not part of ctest: two of its sample stores fail by design).
+add_subdirectory(benchmarks/powerfail-bench)

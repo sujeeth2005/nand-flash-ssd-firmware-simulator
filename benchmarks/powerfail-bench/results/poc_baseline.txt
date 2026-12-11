@@ -1,0 +1,16 @@
+
+A naive erase-then-rewrite
+  no-crash run: pass | flash mutations: 120
+  power-cut trials: 240 | failed: 177 (73.8%)
+     177 x lost acknowledged data right after recovery
+  first failure: cut #2 (torn): lost acknowledged data right after recovery
+
+B log + compaction (careful)
+  no-crash run: pass | flash mutations: 95
+  power-cut trials: 190 | failed: 0 (0.0%)
+
+C log + compaction (torn-tail bug)
+  no-crash run: pass | flash mutations: 95
+  power-cut trials: 190 | failed: 84 (44.2%)
+      84 x device cannot write after recovery
+  first failure: cut #0 (torn): device cannot write after recovery
